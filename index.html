@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="A fresh start, one good opportunity at a time. Explore early-career jobs across India.">
+  <title>Pehla Kadam — early-career jobs</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231d;
+      --muted: #758078;
+      --paper: #f5f6f2;
+      --card: #fff;
+      --line: #e6e9e2;
+      --green: #256b4d;
+      --green-dark: #194d37;
+      --mint: #e6f1e9;
+      --orange: #f4a34a;
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input, select { font: inherit; }
+    .topbar { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.72); }
+    .topbar-inner, main, footer { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.04em; font-size: 19px; }
+    .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--green); color: #fff; font-size: 17px; }
+    .top-note { color: var(--muted); font-size: 13px; }
+    main { padding: 54px 0 70px; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; padding-bottom: 34px; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 20px; height: 2px; background: var(--orange); }
+    h1 { max-width: 660px; margin: 13px 0 12px; font: 500 clamp(42px, 6.2vw, 70px)/.98 var(--serif); letter-spacing: -.055em; }
+    h1 em { color: var(--green); font-weight: 500; }
+    .intro { max-width: 520px; color: #626e66; font-size: 15px; line-height: 1.65; margin: 0; }
+    .hero-aside { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 12px 15px; border: 1px solid #dce6dc; border-radius: 999px; color: var(--green-dark); background: #edf4ed; white-space: nowrap; font-size: 12px; font-weight: 650; }
+    .hero-aside span:first-child { display: grid; place-items: center; width: 23px; height: 23px; background: #dcebdd; border-radius: 50%; }
+    .toolbar { display: grid; grid-template-columns: minmax(230px, 1fr) 240px auto; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 15px; background: var(--card); box-shadow: 0 7px 24px rgba(33,52,40,.035); }
+    .field { position: relative; display: flex; align-items: center; min-width: 0; }
+    .field svg { position: absolute; left: 14px; color: #87928a; pointer-events: none; }
+    .field input, .field select { width: 100%; min-height: 48px; padding: 0 14px 0 42px; border: 1px solid #e8ebe6; border-radius: 10px; outline: none; background: #fbfcfa; color: var(--ink); font-size: 14px; }
+    .field select { appearance: none; padding-right: 36px; cursor: pointer; }
+    .field:has(select)::after { content: "⌄"; position: absolute; right: 14px; color: #78847c; pointer-events: none; font-size: 19px; top: 8px; }
+    .field input:focus, .field select:focus { border-color: #76a78a; box-shadow: 0 0 0 3px #e7f1e9; }
+    .clear-btn { padding: 0 16px; border: 0; background: transparent; color: #647168; cursor: pointer; font-size: 13px; font-weight: 650; }
+    .clear-btn:hover { color: var(--green-dark); }
+    .results-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 32px 2px 14px; }
+    .results-head h2 { margin: 0; font: 500 25px var(--serif); letter-spacing: -.025em; }
+    .result-count { color: var(--muted); font-size: 13px; }
+    .job-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .job-card { display: flex; flex-direction: column; min-height: 198px; padding: 21px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+    .job-card:hover { transform: translateY(-2px); border-color: #cad9cd; box-shadow: 0 10px 26px rgba(32,55,40,.07); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .company { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .company-mark { display: grid; flex: 0 0 38px; place-items: center; width: 38px; height: 38px; border: 1px solid #edf0eb; border-radius: 11px; background: #f7f8f4; color: var(--green); font-size: 13px; font-weight: 800; }
+    .company-name { overflow: hidden; color: #556159; font-size: 12px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .posted { color: #929b94; font-size: 11px; white-space: nowrap; }
+    .job-title { margin: 18px 0 14px; font-size: 19px; font-weight: 700; letter-spacing: -.035em; line-height: 1.25; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px; border-radius: 7px; background: #f5f6f3; color: #5d6961; font-size: 11px; font-weight: 600; }
+    .pill.fresh { background: var(--mint); color: var(--green-dark); }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 17px; padding-top: 14px; border-top: 1px solid #f0f1ee; }
+    .source { color: #939b95; font-size: 11px; }
+    .apply { color: var(--green); text-decoration: none; font-size: 12px; font-weight: 750; }
+    .apply:hover { color: var(--green-dark); text-decoration: underline; }
+    .empty, .loading, .error { grid-column: 1 / -1; padding: 50px 20px; border: 1px dashed #d9dfd8; border-radius: 14px; color: var(--muted); text-align: center; line-height: 1.6; }
+    .empty strong { display: block; margin-bottom: 5px; color: var(--ink); font: 500 24px var(--serif); }
+    footer { display: flex; justify-content: space-between; gap: 15px; padding: 19px 0 24px; border-top: 1px solid var(--line); color: #8a948c; font-size: 11px; }
+    @media (max-width: 680px) {
+      .topbar-inner, main, footer { width: min(100% - 32px, 520px); }
+      .topbar-inner { height: 62px; }
+      .top-note { font-size: 11px; }
+      main { padding: 38px 0 52px; }
+      .hero { grid-template-columns: 1fr; gap: 17px; padding-bottom: 25px; }
+      h1 { font-size: clamp(44px, 13vw, 62px); }
+      .intro { max-width: 440px; font-size: 14px; }
+      .hero-aside { justify-self: start; margin: 0; padding: 9px 12px; }
+      .toolbar { grid-template-columns: 1fr; gap: 9px; padding: 11px; }
+      .field input, .field select { min-height: 46px; }
+      .clear-btn { justify-self: end; min-height: 34px; padding-right: 4px; }
+      .results-head { margin-top: 23px; }
+      .results-head h2 { font-size: 23px; }
+      .job-list { grid-template-columns: 1fr; gap: 10px; }
+      .job-card { min-height: 184px; padding: 18px; }
+      footer { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Pehla Kadam home"><span class="brand-mark" aria-hidden="true">↗</span>Pehla Kadam</a>
+      <span class="top-note">Your next chapter starts here.</span>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">Made for the beginning</div>
+        <h1 id="page-title">Good work starts<br>with a <em>first step.</em></h1>
+        <p class="intro">A thoughtful list of early-career roles, internships, and opportunities that welcome fresh talent. Find the one that feels like you.</p>
+      </div>
+      <div class="hero-aside"><span aria-hidden="true">✳</span> Fictional sample listings</div>
+    </section>
+
+    <section aria-label="Filter jobs">
+      <div class="toolbar">
+        <label class="field" aria-label="Search job titles">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.3 4.3"></path></svg>
+          <input id="query" type="search" placeholder="Search roles, e.g. analyst" autocomplete="off">
+        </label>
+        <label class="field" aria-label="Filter by city">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+          <select id="city"><option value="">All cities</option></select>
+        </label>
+        <button class="clear-btn" id="clear" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <section aria-live="polite" aria-busy="true" id="results-region">
+      <div class="results-head">
+        <h2>Open doors</h2>
+        <span class="result-count" id="count"></span>
+      </div>
+      <div class="job-list" id="jobs"><div class="loading">Finding your next opportunity…</div></div>
+    </section>
+  </main>
+  <footer><span>Pehla Kadam · Early careers, made easier.</span><span>Fictional demo · all job listings are made up.</span></footer>
+
+  <script>
+    (() => {
+      const aliases = { bangalore: "Bengaluru", gurgaon: "Gurugram", delhi: "New Delhi", "navi mumbai": "Mumbai" };
+      const $ = (id) => document.getElementById(id);
+      const query = $("query");
+      const city = $("city");
+      const jobsNode = $("jobs");
+      const countNode = $("count");
+      const resultsRegion = $("results-region");
+      let allJobs = [];
+
+      function normalizeCity(value) {
+        const trimmed = (value || "").trim();
+        return aliases[trimmed.toLocaleLowerCase()] || trimmed.toLocaleLowerCase().replace(/\b\p{L}/gu, (letter) => letter.toLocaleUpperCase());
+      }
+      function isFresher(job) {
+        const exp = (job.experience || "").toLocaleLowerCase();
+        if (exp.includes("fresher") || exp.includes("intern")) return true;
+        const years = exp.match(/\d+/g);
+        return years !== null && years.length > 0 && Number(years[0]) <= 1;
+      }
+      function posted(job) { return job.posted_on || job.posted_at || job.date || ""; }
+      function dedupe(jobs) {
+        const seen = new Set();
+        return jobs.filter((job) => {
+          const key = [job.company, job.title, job.city].map((part) => (part || "").trim().toLocaleLowerCase()).join("|");
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+      }
+      function element(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+      function formatDate(value) {
+        if (!value) return "Recently posted";
+        const parsed = new Date(value + "T00:00:00");
+        if (Number.isNaN(parsed.getTime())) return value;
+        return new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(parsed);
+      }
+      function makeCard(job) {
+        const card = element("article", "job-card");
+        const top = element("div", "card-top");
+        const company = element("div", "company");
+        const mark = element("span", "company-mark", (job.company || "?").trim().slice(0, 1).toLocaleUpperCase());
+        mark.setAttribute("aria-hidden", "true");
+        company.append(mark, element("span", "company-name", job.company || "Company"));
+        top.append(company, element("time", "posted", formatDate(posted(job))));
+        const title = element("h3", "job-title", job.title || "Untitled role");
+        const meta = element("div", "meta");
+        meta.append(element("span", "pill", "⌖  " + normalizeCity(job.city)), element("span", "pill fresh", "✳  " + (job.experience || "Fresher-friendly")));
+        const bottom = element("div", "card-bottom");
+        bottom.append(element("span", "source", "Early career opportunity"));
+        const link = element("a", "apply", "View role ↗");
+        link.href = job.url || "#";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        bottom.append(link);
+        card.append(top, title, meta, bottom);
+        return card;
+      }
+      function render() {
+        const term = query.value.trim().toLocaleLowerCase();
+        const selectedCity = city.value;
+        const filtered = allJobs.filter((job) => {
+          return (!term || (job.title || "").toLocaleLowerCase().includes(term)) &&
+            (!selectedCity || normalizeCity(job.city) === selectedCity);
+        });
+        countNode.textContent = `${filtered.length} ${filtered.length === 1 ? "role" : "roles"}`;
+        jobsNode.replaceChildren();
+        if (!filtered.length) {
+          const empty = element("div", "empty");
+          empty.append(element("strong", "", "No roles found just yet"), document.createTextNode("Try another search or clear your city filter."));
+          jobsNode.append(empty);
+        } else {
+          const fragment = document.createDocumentFragment();
+          filtered.forEach((job) => fragment.append(makeCard(job)));
+          jobsNode.append(fragment);
+        }
+      }
+      async function init() {
+        try {
+          const response = await fetch("data/jobs.json");
+          if (!response.ok) throw new Error("The jobs feed could not be loaded.");
+          const rawJobs = await response.json();
+          allJobs = dedupe(rawJobs).filter(isFresher).map((job) => ({ ...job, city: normalizeCity(job.city) }));
+          allJobs.sort((a, b) => posted(b).localeCompare(posted(a)));
+          [...new Set(allJobs.map((job) => job.city))].sort((a, b) => a.localeCompare(b)).forEach((name) => {
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = name;
+            city.append(option);
+          });
+          resultsRegion.setAttribute("aria-busy", "false");
+          render();
+        } catch (error) {
+          resultsRegion.setAttribute("aria-busy", "false");
+          countNode.textContent = "";
+          jobsNode.replaceChildren(element("div", "error", error.message + " Open this page through a local web server so it can read data/jobs.json."));
+        }
+      }
+      query.addEventListener("input", render);
+      city.addEventListener("change", render);
+      $("clear").addEventListener("click", () => { query.value = ""; city.value = ""; render(); query.focus(); });
+      init();
+    })();
+  </script>
+</body>
+</html>
